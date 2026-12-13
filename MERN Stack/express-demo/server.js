@@ -33,6 +33,19 @@ app.get("/search", (req, res) => {
 });
 
 
+app.get("/api/students",(req,res)=>
+
+{
+    res.json({
+        message:"student retrived successfully",
+        students:[
+            {id:102,name:"John Doe"},
+            {id:103,name:"Jane Doe"},
+            {id:104,name:"Jim Doe"}
+        ]
+    });
+});
+
 app.listen(3000, () => {
     console.log('Server is running on port 3000');
 });
