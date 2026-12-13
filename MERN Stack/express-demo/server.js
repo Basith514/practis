@@ -57,7 +57,7 @@ app.get("/students-demo",(req,res)=>
 {
     res.status(200).json(students);
 });
-
+//GET
 app.get("/students-demo/:id", (req, res) => {
 
     const id = Number(req.params.id);
@@ -73,6 +73,44 @@ app.get("/students-demo/:id", (req, res) => {
     res.status(200).json(student);
 
 });
+//POST
+app.post("/students-demo", (req, res) =>
+{
+  const newStudent=req.body;
+
+  students.push(newStudent);
+
+  res.status(201).json({
+    message:"Student added successfully",
+    student:newStudent
+  });
+});
+//PUT
+app.put("/students-demo/:id", (req, res) =>
+    {
+    const id=Number(req.params.id);
+
+    const index=students.findIndex((s)=>s.id===id);
+
+    if(index===-1){
+        return res.status(404).json(
+            {
+                message:"student not found"
+            }
+        );
+    }
+    students[index]= {...req.body, id};
+
+    res.status(200).json({
+        message:"student updated successfully",
+        student:students[index]
+    });
+
+
+    });
+    //PATCH
+    
+
 
 app.listen(3000, () => {
     console.log('Server is running on port 3000');
