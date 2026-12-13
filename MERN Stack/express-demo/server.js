@@ -46,6 +46,19 @@ app.get("/api/students",(req,res)=>
     });
 });
 
+let students = [
+    {id:102,name:"juman",age:20,course:"SE"},
+    {id:103,name:"shuraim",age:22,course:"CS"},
+    {id:104,name:"ashfak",age:21,course:"IT"}
+];
+
+//GET all students
+app.get("/students-demo",(req,res)=>
+{
+    res.status(200).json(students);
+});
+
+
 app.listen(3000, () => {
     console.log('Server is running on port 3000');
 });
