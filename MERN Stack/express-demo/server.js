@@ -47,9 +47,9 @@ app.get("/api/students",(req,res)=>
 });
 
 let students = [
-    {id:102,name:"juman",age:20,course:"SE"},
-    {id:103,name:"shuraim",age:22,course:"CS"},
-    {id:104,name:"ashfak",age:21,course:"IT"}
+    {id:1,name:"juman",age:20,course:"SE"},
+    {id:2,name:"shuraim",age:22,course:"CS"},
+    {id:3,name:"ashfak",age:21,course:"IT"}
 ];
 
 //GET all students
@@ -58,19 +58,20 @@ app.get("/students-demo",(req,res)=>
     res.status(200).json(students);
 });
 
-app.get("/students-demo/:id",(req,res)=>
-{
-    const id=Number =(req.params.id);
+app.get("/students-demo/:id", (req, res) => {
 
-    const student=students.find((s)=> s.id == idNumber);
+    const id = Number(req.params.id);
 
-    if(!student)
-    {return res.status(404).json({
-        message:"Student not found"
-    });
+    const student = students.find((s) => s.id === id);
+
+    if (!student) {
+        return res.status(404).json({
+            message: "Student not found"
+        });
     }
 
     res.status(200).json(student);
+
 });
 
 app.listen(3000, () => {
