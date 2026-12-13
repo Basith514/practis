@@ -58,6 +58,20 @@ app.get("/students-demo",(req,res)=>
     res.status(200).json(students);
 });
 
+app.get("/students-demo/:id",(req,res)=>
+{
+    const id=Number =(req.params.id);
+
+    const student=students.find((s)=> s.id == idNumber);
+
+    if(!student)
+    {return res.status(404).json({
+        message:"Student not found"
+    });
+    }
+
+    res.status(200).json(student);
+});
 
 app.listen(3000, () => {
     console.log('Server is running on port 3000');
