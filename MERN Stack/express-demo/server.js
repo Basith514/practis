@@ -87,6 +87,27 @@ app.post("/students-demo", (req, res) =>
     student:newStudent
   });
 });
+
+   //patch
+    app.patch("/students-demo/:id",(req,res)=>{
+        const id=Number(req.params.id);
+        const student=students.find((s)=>s.id===id);
+
+        if(!student){
+            return res.status(404).json({
+                message:"student not found"
+            });
+        }
+
+        Object.assign(student,req.body);
+
+        res.status(200).json({
+            message:"student updated successfully",
+            student:student
+        });
+    });
+
+    
 //PUT
 app.put("/students-demo/:id", (req, res) =>
     {
@@ -110,7 +131,14 @@ app.put("/students-demo/:id", (req, res) =>
 
 
     });
-    //PATCH
+
+   
+    //delete
+   app.delete("/students-demo/:id",(req,res)=>{
+
+     const id=num
+
+   })
 
 
 
