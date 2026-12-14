@@ -2,6 +2,8 @@ const express = require('express');
 
 const app = express();
 
+app.use(express.json());
+
 app.get('/', (req, res) => {
     res.send('Hello World');
 });
@@ -109,7 +111,7 @@ app.put("/students-demo/:id", (req, res) =>
 
     });
     //PATCH
-    
+
 
 
 app.listen(3000, () => {
