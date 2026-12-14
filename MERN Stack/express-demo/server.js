@@ -136,9 +136,23 @@ app.put("/students-demo/:id", (req, res) =>
     //delete
    app.delete("/students-demo/:id",(req,res)=>{
 
-     const id=num
+     const id=Number(req.params.id);
 
-   })
+     const index=students.findIndex((s)=>s.id===id);
+
+        if(index===-1){
+            return res.status(404).json({
+                message:"student not found"
+            });
+        }
+
+        students.splice(index,1);
+
+        res.status(200).json({
+            message:"student deleted successfully"
+        });
+
+   });
 
 
 
