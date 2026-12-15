@@ -7,6 +7,25 @@ const app = express();
 // Middleware
 app.use(express.json());
 
+//custom middleware to log requests
+const requestLogger = (req, res, next) => 
+{
+    console.log("Request method:",req.method);
+    console.log("Request url:",req.URL);
+    console.log("Request Time:",new Date().toDateString());
+
+    next();
+}
+
+
+// const mymiddleware = (req, res, next) => 
+//     {
+//   console.log("middleware executed");
+//   next();
+// };
+
+app.use(requestLogger);
+
 // Student API routes
 app.use("/api/students", studentRoutes);
 
