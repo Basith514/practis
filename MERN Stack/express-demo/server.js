@@ -1,11 +1,15 @@
 import express from "express";
 
+import monrgan from"morgan";
+
 import studentRoutes from "./routes/studentroutes.js";
 
 const app = express();
 
+
 // Middleware
 app.use(express.json());
+app.use(monrgan("dev"));
 
 //custom middleware to log requests
 const requestLogger = (req, res, next) => 
