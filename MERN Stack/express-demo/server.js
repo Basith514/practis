@@ -11,7 +11,7 @@ app.use(express.json());
 const requestLogger = (req, res, next) => 
 {
     console.log("Request method:",req.method);
-    console.log("Request url:",req.URL);
+    console.log("Request url:",req.url);
     console.log("Request Time:",new Date().toDateString());
 
     next();
