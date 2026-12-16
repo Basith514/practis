@@ -38,5 +38,7 @@ const validatestudent=(req,res,next)=>
         );
     }
 
-    next();
-}
+   
+};
+
+export default validatestudent;

@@ -2,7 +2,7 @@ import express from "express";
 
 import monrgan from"morgan";
 
-import studentRoutes from "./routes/studentroutes.js";
+import studentRoutes from "./Routes/studentroutes.js";
 
 const app = express();
 
