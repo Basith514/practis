@@ -51,6 +51,25 @@ app.get("/welcome", (req, res) => {
    );
 });
 
+app.get("/studentinfo", (req, res) => {
+    res.render("studentinfo",
+        {
+            name:"juman",
+            age:20
+        }
+    );
+});
+
+app.get("/student-info",(req,res)=>{
+    res.render("student-info",
+    {
+        name:"shuraim",
+        age:15,
+        course:"auto mobile"
+    }
+   );
+});
+
 app.use(errorhandler);
 
 app.listen(3000, () => {
