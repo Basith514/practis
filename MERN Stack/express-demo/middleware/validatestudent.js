@@ -10,7 +10,7 @@ const validatestudent=(req,res,next)=>
         );
     }
 
-    
+    if(typeof name !== "string" || typeof age !== "number" || typeof course !== "string")
 
     next();
 }
