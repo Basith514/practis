@@ -51,6 +51,18 @@ app.get("/welcome", (req, res) => {
    );
 });
 
+//student page route
+app.get("/students-page", (req, res) => 
+{
+ const students=[
+    {id:1,name:"juman",age:20,course:"CS"},
+    {id:2,name:"shuraim",age:15,course:"auto mobile"},
+    {id:3,name:"sara",age:25,course:"CS"},
+    {id:4,name:"ali",age:30,course:"CS"}
+ ];
+  res.render("student",{students:students});
+});
+
 app.get("/studentinfo", (req, res) => {
     res.render("studentinfo",
         {
