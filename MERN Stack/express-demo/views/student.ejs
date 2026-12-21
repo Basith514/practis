@@ -16,19 +16,33 @@
             <th>Course</th>
             <th>Status</th>
         </tr>
-    </table>
+   
 
     <tbody>
-        <% students.forEach(student => { %>
+        <% students.forEach((student) => { %>
             <tr>
                 <td><%= student.id %></td>
                 <td><%= student.name %></td>
                 <td><%= student.age %></td>
                 <td><%= student.course %></td>
-                <td><%= student.age >= 18 ? 'Adult' : 'Minor' %></td>
+                <td><%= student.status %></td>
+                
+
+            <td>
+                <%if(student.age>= 18){%>
+                    Adult
+                <%}
+             else{%>
+                    Minor
+                <%}
+                 %>
+            </td>
+
             </tr>
         <% }) %>
     </tbody>
+
+     </table>
     
 </body>
 </html>
