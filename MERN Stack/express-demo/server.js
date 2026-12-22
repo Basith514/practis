@@ -13,6 +13,7 @@ app.set("view engine", "ejs");
 // Middleware
 app.use(express.json());
 app.use(monrgan("dev"));
+app.use(express.static("public"));
 
 //custom middleware to log requests
 const requestLogger = (req, res, next) => 
@@ -81,6 +82,15 @@ app.get("/student-info",(req,res)=>{
     }
    );
 });
+
+//about page EJS
+app.get("/about", (req, res) => {
+    res.render("about", {
+        title: "Aboutus"
+    }
+   );
+});
+
 
 app.use(errorhandler);
 
