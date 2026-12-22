@@ -46,6 +46,7 @@ app.get("/", (req, res) => {
 app.get("/welcome", (req, res) => {
    res.render("welcome",
     {
+        title:"Welcome",
         name:"juman",
         course:"CS"
     }
@@ -61,12 +62,13 @@ app.get("/students-page", (req, res) =>
     {id:3,name:"sara",age:25,course:"CS"},
     {id:4,name:"ali",age:30,course:"CS"}
  ];
-  res.render("student",{students:students});
+  res.render("student",{title:"Student Page", students:students});
 });
 
 app.get("/studentinfo", (req, res) => {
     res.render("studentinfo",
         {
+            title:"Student Info",
             name:"juman",
             age:20
         }
@@ -90,6 +92,16 @@ app.get("/about", (req, res) => {
     }
    );
 });
+
+//contact page EJS
+app.get("/contact-page", (req, res) => {
+    res.render("contact-page", {
+        title: "Contact Us"
+    }
+   );
+});
+
+app.use(express.static("public"));
 
 
 app.use(errorhandler);
